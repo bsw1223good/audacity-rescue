@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://hits.sh; base-uri 'none'; form-action 'none'">
+<title>Audacity project won't open (“Connection to project file is null”) — recover the audio from .aup3 / .aup4</title>
+<meta name="description" content="Free browser tool: get the recorded audio back out of an Audacity .aup3 or .aup4 project that will not open, opens empty or lost its tracks. Saves each clip as WAV. Runs locally; nothing is uploaded.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#16181d;--muted:#5b6270;--line:#e3e6ec;--accent:#0b6bcb;--on-accent:#fff;--code:#f1f3f6;
+--danger:#b42318;--dangerbg:#fdecea;--warn:#8a4b00;--warnbg:#fff4e0;--info:#1f5f3a;--infobg:#eaf6ee}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaef;--muted:#a3aab8;--line:#2a2f3a;--accent:#7cbcff;--on-accent:#0b1220;--code:#11141a;
+--danger:#ff9b93;--dangerbg:#3a1714;--warn:#ffc46b;--warnbg:#2b2213;--info:#8fd6a8;--infobg:#14261b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.grid>*{min-width:0}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.card{min-width:0;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:220px;background:var(--code);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+@media (max-width:820px){textarea{font-size:16px}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+button{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+pre{white-space:pre;overflow-wrap:normal;max-width:100%;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:0}
+h2{font-size:18px;margin:24px 0 10px}
+.f{border-top:1px solid var(--line);padding:10px 0 10px 12px;border-left:3px solid transparent}
+.f:first-child{border-top:0}
+.f.danger{border-left-color:var(--danger)}.f.warn{border-left-color:var(--warn)}.f.info{border-left-color:var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.tag.danger{background:var(--dangerbg);color:var(--danger)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.info{background:var(--infobg);color:var(--info)}
+.ln{color:var(--muted);font-size:12px}
+.src{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+.fix{margin-top:4px}
+.imp{font:12.5px ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:var(--accent)}
+.note{padding:8px 10px;border-radius:8px;margin:6px 0;white-space:pre-wrap}
+.note.danger{background:var(--dangerbg);color:var(--danger);font-weight:600}
+.note.warn{background:var(--warnbg);color:var(--warn)}
+.note.info{background:var(--infobg);color:var(--info)}
+.error{padding:12px;border-radius:8px;background:var(--dangerbg);color:var(--danger);font-weight:600}
+.empty{padding:12px;border-radius:8px;background:var(--code);color:var(--muted)}
+.stale{padding:8px 10px;border-radius:8px;background:var(--warnbg);color:var(--warn);margin-bottom:10px}
+.sum{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted)}
+.f{font-size:14px}.sum b{color:var(--ink);font-size:20px;display:block}
+.sum .crit b{color:var(--danger)}
+footer{margin-top:32px;color:var(--muted);font-size:13px}
+a{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}input[type=file]{font-size:15px;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line,#ddd);vertical-align:top;word-break:break-all}textarea{width:100%;min-height:120px;font:13px ui-monospace,Menlo,monospace;box-sizing:border-box}.tabs button{margin-right:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line,#ddd)}ul.assets{max-height:14em;overflow:auto;font:13px ui-monospace,Menlo,monospace;margin:8px 0;padding-left:18px}</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Recover the audio from an Audacity project (.aup3 / .aup4)</h1>
+  <p class="sub">If Audacity shows <em>“Connection to project file is null”</em>, opens the project empty, or the tracks disappeared after converting to .aup4, the recordings are often still inside the file. This tool reads the project in your browser and saves every clip as a WAV file. If the project's track list is damaged, it can still save all audio it finds as one long WAV. Nothing is uploaded and your project is not changed — work on a copy anyway.</p>
+  <div class="card">
+    <label for="file">Audacity project (.aup3 or .aup4) — optionally also the matching -wal file</label>
+    <input type="file" id="file" accept=".aup3,.aup4,.aup3-wal,.aup4-wal" multiple>
+    <p class="ln" style="margin:8px 0 0">The -wal file (for example <code>My Project.aup3-wal</code>) sits next to the project when Audacity did not close properly; it can hold your latest changes. Select both files together.</p>
+  </div>
+  <div id="status" aria-live="polite"></div>
+  <div id="out" hidden>
+    <div class="card"><div class="sum" id="sum"></div><div id="warns"></div></div>
+    <div class="card" id="clipcard"><h2 style="margin-top:0">Clips</h2><table><thead><tr><th>Track</th><th>Clip</th><th>Length</th><th>Format</th><th>WAV</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="card"><h2 style="margin-top:0">All audio in one file (if clips are missing or wrong)</h2>
+      <p>Saves every readable audio block stored in the project, in database block order (usually the order Audacity created them), as mono WAV files of at most 512 MB each. Use this when the clip list above is empty or a clip cannot be saved. This is a raw rescue: edits (cuts, moves, trims) are not applied, stereo recordings come out with the two channels' blocks one after another, and the result can also contain audio the project no longer used (deleted parts or undo history) or the same audio more than once. Damaged blocks are left out. If the sample rate is wrong the audio plays too fast or too slow — set the project's rate (shown in the clip list when available; Audacity's default is 44100 or 48000 Hz).</p>
+      <div class="row"><label for="rate" style="margin:0">Sample rate (Hz)</label><input id="rate" type="number" min="1000" max="768000" step="1" value="44100" list="rates" style="width:9em;font-size:15px;padding:6px"><datalist id="rates"><option value="8000"><option value="16000"><option value="22050"><option value="24000"><option value="32000"><option value="44100"><option value="48000"><option value="88200"><option value="96000"><option value="192000"></datalist><button id="raw" type="button">Save all audio as WAV</button></div>
+      <div id="rawout"></div>
+    </div>
+  </div>
+  <footer>
+    <p>How it works: .aup3 and .aup4 projects are SQLite databases. The tool reads only the parts it needs (so multi-gigabyte projects work), decodes Audacity's project document to find tracks and clips, and writes each clip as a mono WAV in the track's sample format with the clip's trims applied — the same result as the “extract clips” command of Audacity's own audacity-project-tools. Effects, envelopes, pitch/speed changes and clip positions on the timeline are not applied. Audacity 3 stores stereo as two tracks, so you get one file per channel; a clip that holds several channels itself (Audacity 4) becomes one multi-channel WAV. If the file is cut off or partly overwritten, damaged parts are skipped or replaced by silence and the page tells you where. Tested with real .aup3 and .aup4 projects (up to 418 MB) against audacity-project-tools: every clip byte-identical. If the project's description of a clip is inconsistent (gaps or overlaps between audio blocks), that clip is not saved and the page says so — use the raw rescue instead. Limits: 512 MB of audio per WAV file. Includes no third-party code; audacity-project-tools (BSD-3-Clause) was used only for testing. Not affiliated with Audacity or Muse Group. Free and open source (MIT) — <a href="https://github.com/bsw1223good/audacity-rescue" rel="noopener">source and issues</a>.</p>
+    <p><label><input type="checkbox" id="stats"> Allow usage statistics</label> — optional. If you allow it, this tool uses hits.sh to count page loads and processing events in aggregate. Hits.sh receives your IP address and standard browser request information. According to its <a href="https://hits.sh/privacy/" rel="noopener">privacy policy</a>, it does not track IP addresses. No file contents, filenames or processing results are sent. The tool works normally without analytics.</p>
+  </footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
