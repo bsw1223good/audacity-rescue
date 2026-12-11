@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Audacity project won't open? Recover AUP3/AUP4 audio</title>
+<meta name="description" content="Can't open an Audacity .aup3 or .aup4 project? Preserve your project and WAL files, try recovery options, and extract readable audio as WAV.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#16181d;--muted:#5b6270;--line:#e3e6ec;--accent:#0b6bcb;--code:#f1f3f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaef;--muted:#a3aab8;--line:#2a2f3a;--accent:#7cbcff;--code:#11141a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+h2{font-size:19px;margin:28px 0 8px}
+a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:0 5px;font:14px ui-monospace,Menlo,Consolas,monospace}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+@media (prefers-color-scheme:dark){.cta{color:#0b1220}}
+.foot{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Audacity project won't open? Recover AUP3/AUP4 audio</h1>
+
+<p class="sub">Audacity 3 and 4 use SQLite-based project files (.aup3 and .aup4) that store audio and editing information. Recent changes may also be stored in an accompanying write-ahead log (-wal) file. After a crash, an interrupted save or a storage problem, Audacity may be unable to open the project. These steps can help you preserve the original files and, in some cases, extract readable audio as WAV files.</p>
+
+<div class="card">
+<strong>Extract audio in your browser:</strong> the free <a href="./">Audacity Rescue</a> tool extracts readable audio from supported .aup3 and .aup4 projects as WAV files. If a matching -wal file exists, the tool can read it alongside the project file.
+
+<p>It does not repair the project or reconstruct the original edited timeline. Audio extraction may be incomplete, and successful recovery is not guaranteed.</p>
+
+<p>Your project files are processed locally in your browser without being uploaded or modified. Audacity Rescue is free and open source under the MIT license.</p>
+
+<a class="cta" href="./">Open Audacity Rescue</a>
+</div>
+
+<h2>1. Make a backup before attempting recovery</h2>
+
+<p>Do not copy a project database while Audacity is actively writing to it. Once the project files are no longer in use, make a backup copy before attempting recovery.</p>
+
+<p>Preserve the project file and any matching <code>-wal</code> and <code>-shm</code> files together, keeping their filenames unchanged.</p>
+
+<p>Keep the original files and an untouched backup. Use a separate working copy for recovery attempts. If the project was stored on an external or network drive, use a local internal drive with enough free space for the backup, recovery files and exported audio.</p>
+
+<h2>2. Look for the matching -wal file</h2>
+
+<p>Audacity may store recent database changes in a write-ahead log (<code>-wal</code>) file, which can remain after a crash. It may contain audio or other project changes that have not yet been incorporated into the main project database.</p>
+
+<p>For example, a project named <code>Recording.aup3</code> may have a matching <code>Recording.aup3-wal</code> file. An .aup4 project may have a corresponding .aup4-wal file.</p>
+
+<p>Keep the matching files together. Do not delete the original -wal file or substitute one from another project. Preserve any matching -shm file as well for other recovery workflows.</p>
+
+<p>In <a href="./">Audacity Rescue</a>, select the project file and its matching -wal file together. The browser tool does not require the -shm file.</p>
+
+<p>If no matching -wal file exists, you can still attempt recovery from the main project file. Its absence does not establish whether any audio is missing.</p>
+
+<h2>3. Try Audacity's official recovery options</h2>
+
+<p>Use an up-to-date Audacity version that supports your project format, and try opening a working copy. If Audacity offers an automatic recovery option, follow its instructions using the copy rather than the original.</p>
+
+<p>If you need to recover an editable Audacity project rather than separate WAV files, try the official recovery options first.</p>
+
+<p>See Audacity's official guide to <a href="https://support.audacityteam.org/troubleshooting/recovering-corrupted-projects">recovering corrupted projects</a> and the <a href="https://github.com/audacity/audacity-project-tools">Audacity Project Tools</a>, a command-line utility that can check database integrity, attempt project recovery and extract audio.</p>
+
+<p>Check the <a href="https://github.com/audacity/audacity-project-tools/releases">release notes</a> for support for your operating system and Audacity project version. Database recovery may require substantial additional disk space. Check the official recovery instructions before starting.</p>
+
+<p>Even the official recovery tools cannot guarantee that every part of a damaged project will be restored.</p>
+
+<h2>4. Extract the readable audio</h2>
+
+<p>If the project still does not open, <a href="./">Audacity Rescue</a> can list recognized tracks and clips and export readable audio as WAV files where supported.</p>
+
+<p>If clip extraction is unsuccessful, a raw rescue option can export readable sample blocks in database block-ID order rather than the original timeline order.</p>
+
+<p>Raw rescue may include previously deleted audio, repeated audio or separate stereo-channel blocks. It does not reconstruct the original recording sequence or edited timeline.</p>
+
+<p>Choose the correct sample rate for raw extraction where known. An incorrect sample rate can cause the exported audio to play too quickly or too slowly.</p>
+
+<p>The viewer currently limits individual WAV output files to 512 MB of audio data.</p>
+
+<div class="card">
+<strong>Important audio recovery limitations</strong>
+
+<p>The browser tool does not repair the Audacity project. It does not apply effects, envelopes, or pitch or speed changes, and it does not restore clip positions on the original timeline.</p>
+
+<p>You may need to arrange clips, align channels and recreate editing decisions manually in a new project.</p>
+
+<p>Damaged or missing audio may be skipped or replaced with silence. Recovery may be incomplete or unsuccessful.</p>
+
+<p>Listen to the recovered WAV files and check their duration, playback speed and completeness before relying on them. Keep the original project and its associated files unchanged.</p>
+</div>
+
+<h2>5. Reduce the risk of future data loss</h2>
+
+<p>Work on active Audacity projects using a local internal drive with enough free space. Avoid editing active projects directly on network drives or in folders that are being synchronized by generic cloud storage services.</p>
+
+<p>Keep separate backups of saved projects when they are no longer open, and regularly export important recordings as WAV or FLAC files.</p>
+
+<p>These precautions can reduce the risk of data loss, but they cannot prevent every possible crash or storage failure.</p>
+
+<p class="foot">Independent guide and tool; not affiliated with Audacity or Muse Group.</p>
+</div>
+</body>
+</html>
